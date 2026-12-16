@@ -71,10 +71,9 @@ Všechny bonusy jsou v návrhu rozpracované a po několika úpravách. Ještě 
 
 Jako **vlastní rozšíření** jsou v návrhu navíc:
 
-- podružný rozvaděč pergoly RP1 (FA35) a bazénu RB1 (FA36),
+- podružné rozvaděče dílny RD1 (FA34), pergoly RP1 (FA35) a bazénu RB1 (FA36),
 - klimatizace (FA29) a rekuperace (FA30),
 - venkovní žaluzie na KNX s meteostanicí (FA31–FA33),
-- dílna se zásuvkami 230 V a 400 V (FA34),
 - odlehčovací relé KF2, které při přetížení postupně odpíná zátěž.
 
 ## 3. Popis domu
@@ -90,7 +89,7 @@ Jako **vlastní rozšíření** jsou v návrhu navíc:
 | Chlazení | multisplit Daikin 4MXM68A9, 4 vnitřní jednotky |
 | Větrání | rekuperace Zehnder ComfoAir Q350 |
 | Stínění | 7 motorů Somfy J4 WT, ovládání KNX a meteostanice |
-| Venku | terasa, čerpadlo dešťové vody, dílna; navíc pergola a bazén s vlastními podružnými rozvaděči |
+| Venku | terasa, čerpadlo dešťové vody, dílna, pergola a bazén, každé s vlastním podružným rozvaděčem |
 
 ## 4. Současný stav
 
@@ -143,8 +142,8 @@ Přívod z ER jde kabelem CYKY-J 5×16 na hlavní vypínač Q1. Hned za ním je 
 
 - **Jističochrániče** pro světla, lednici, klimatizaci a rekuperaci. Každý okruh má vlastní chránič, takže porucha na jednom nevypne ostatní.
 - **RCD1–RCD3** pro pokoje, kuchyň, koupelnu a technickou místnost.
-- **RCD4 a RCD5** zvlášť pro tepelné čerpadlo a pro dílnu.
-- **Vývody pro podružné rozvaděče** pergoly (RP1) a bazénu (RB1), které mají chrániče až v sobě.
+- **RCD4** zvlášť pro tepelné čerpadlo.
+- **Vývody pro podružné rozvaděče** dílny (RD1), pergoly (RP1) a bazénu (RB1). V hlavním rozvaděči mají jen jistič, chrániče jsou až v nich.
 
 ## 6. Seznam okruhů
 
@@ -202,7 +201,7 @@ Všechny chrániče mají 30 mA a typ A. „Vlastní“ znamená jističochráni
 | FA31 | Žaluzie 1 (obývák, kuchyň) | 1P B10 | L2 | RCD1 | CYKY-J 3×1,5 |
 | FA32 | Žaluzie 2 (pokoje, koupelna) | 1P B10 | L3 | RCD1 | CYKY-J 3×1,5 |
 | FA33 | Zdroj KNX a meteostanice | 1P B6 | L3 | RCD1 | CYKY-J 3×1,5 |
-| FA34 | Dílna, zásuvky 230 V a 400 V | 4P C16 | L1–L3 | RCD5 | CYKY-J 5×2,5 |
+| FA34 | Rozvaděč dílny RD1 | 4P C16 | L1–L3 | v RD1 | CYKY-J 5×2,5 |
 | FA35 | Rozvaděč pergoly RP1 | 3P C25 | L1–L3 | v RP1 | CYKY-J 5×6 |
 | FA36 | Rozvaděč bazénu RB1 | 3P C32 | L1–L3 | v RB1 | CYKY-J 5×10 |
 
@@ -213,7 +212,7 @@ Všechny chrániče mají 30 mA a typ A. „Vlastní“ znamená jističochráni
 | Q1 | Hlavní vypínač | 3P 63 A | odpojení celého rozvaděče |
 | FV1 | Svodič přepětí | T1+T2, 3+NPE | ochrana proti přepětí |
 | RCD1–RCD3 | Proudové chrániče | 4P 63 A / 30 mA, typ A | pokoje, kuchyň, koupelna a technická místnost |
-| RCD4, RCD5 | Proudové chrániče | 4P 40 A / 30 mA, typ A | tepelné čerpadlo, dílna |
+| RCD4 | Proudový chránič | 4P 40 A / 30 mA, typ A | tepelné čerpadlo |
 | KM1, KM2 | Instalační stykače | 25 A, 2 NO | bojler na HDO, čerpadlo dešťové vody |
 | KM3 | Instalační stykač | 25 A, 4 NO | záložní topné těleso, blokace HDO |
 | KA1 | Pomocné relé | cívka 230 V | předání signálu HDO |
@@ -292,6 +291,18 @@ Skutečný účiník bude někde mezi oběma hodnotami, protože topné spotřeb
 
 **HDO.** Podle podmínek ČEZ Distribuce nemusí být pohon kompresoru tepelného čerpadla blokovaný [6]. HDO proto blokuje jen bojler a záložní topné těleso.
 
+**Dílna, pergola a bazén (FA34–FA36).** V hlavním rozvaděči mají jen samostatný jistič bez chrániče. Chrániče 30 mA budou až v podružných rozvaděčích RD1, RP1 a RB1, protože pro zásuvky jsou povinné [14]. Porucha v dílně nebo u bazénu tak vypne chránič na místě a ne v domě a dva stejné chrániče za sebou by navíc nebyly selektivní. Přívod k podružnému rozvaděči chrání při poruše jistič, v síti TN se pro rozvodné obvody dovoluje odpojení do 5 s [15].
+
+Aby jistič při poruše vypnul okamžitě (10 · I<sub>n</sub> u charakteristiky C), nesmí být impedance smyčky na konci přívodu větší než:
+
+| Vývod | Jistič | Kabel | Nejvyšší Z<sub>s</sub> [Ω] | Přibližná nejvyšší délka přívodu [m] |
+| --- | --- | --- | ---: | ---: |
+| FA34 dílna | C16 | 5×2,5 | 1,44 | 43 |
+| FA35 pergola | C25 | 5×6 | 0,92 | 47 |
+| FA36 bazén | C32 | 5×10 | 0,72 | 41 |
+
+Délky platí pro předpokládanou impedanci před rozvaděčem 0,5 Ω.
+
 **Žaluzie (FA31, FA32).** Směry nahoru a dolů nesmí být sepnuté současně, mezi nimi musí být pauza aspoň 500 ms a spínat se smí jen mechanickým kontaktem, ne triakem [7]. Proto jsou použité reléové žaluziové aktory [10].
 
 ## 10. Chyby a změny během návrhu
@@ -309,6 +320,7 @@ Návrh se postupně měnil, protože jsme při kontrole nacházeli chyby nebo p�
 | **Přesný typ tepelného čerpadla v tabulce návodu není.** Výrobce píše místo části označení zástupné znaky ▲ a ▼. | Správný sloupec jsme určili podle označení a ověřili v produktové tabulce výrobce. |
 | **Nebylo jasné, co znamená MCA 15,9 A** u tepelného čerpadla. | MCA je minimální proudová zatížitelnost, na kterou se dimenzuje přívod. Stejnou hodnotu uvádí výrobce jako nejvyšší provozní proud při topení [13]. Jmenovitý příkon je jen 1,24 kW, tedy asi 5,4 A. Jištění 16 A platí. |
 | **Co všechno má HDO u tepelného čerpadla blokovat.** Pohon kompresoru blokovaný být nemusí [6]. | HDO blokuje jen bojler a záložní topné těleso. |
+| **Dílna měla chránič už v hlavním rozvaděči.** Porucha v dílně by vypínala chránič v domě. | V hlavním rozvaděči zůstal jen jistič FA34 a chránič se přesunul do rozvaděče dílny RD1. Stejně to mají pergola a bazén. |
 | **Při přidávání a mazání okruhů se posouvalo číslování.** | Okruhy jsou přečíslované na souvislou řadu FA1–FA36. |
 | **Zatížení fází se počítalo jen s cos φ = 1**, i když celkový proud s 0,9. | Doplněný je i horší případ. Jistič 50 A vyhovuje, ale rezerva je menší, asi 9 %. |
 | **Kabel záložního tělesa FA27 nevychází** při společném uložení s dalšími kabely. Našli jsme to až při psaní této dokumentace. | Zatím otevřené, viz [další postup](#11-další-postup). |
@@ -337,6 +349,7 @@ Při převodu je potřeba ještě dořešit:
 - Jestli má Schrack jističochrániče ve zpožděném provedení pro FA14 a v provedení odolném proti rušení od invertoru pro FA29.
 - Podrobný výpočet zatím mají jen FA15, FA16, FA29 a FA30, ostatní okruhy ještě zbývá spočítat.
 - **Ovládání HDO:** podle ČEZ Distribuce musí být cívky stykačů na stejné fázi, jištěné a napájené z místa před proudovým chráničem [6]. V návrhu ještě není rozkreslené, odkud se cívky KM1 a KM3 napájejí.
+- **Podružné rozvaděče RD1, RP1 a RB1:** navrhnout jejich zapojení včetně chráničů 30 mA a určit skutečné délky přívodů. U dílny jistič C16 v hlavním rozvaděči nebude selektivní s jističi 16 A v RD1, takže je potřeba rozhodnout, jestli přívod nezesílit.
 - Konkrétní typ zdroje KNX.
 
 ## 12. Poděkování a použité nástroje
@@ -386,9 +399,14 @@ Další nástroje:
 
 [13] DAIKIN EUROPE N.V. *Daikin Altherma low temperature split ERGA04-08EVA: Technical Data*. Online. EEDEN23. Dostupné z: [oceanairuk.com](https://www.oceanairuk.com/cdn/shop/files/ERGA04-08EVA_Data_Book_EEDEN23_English_ERGA06EVA.pdf). [cit. 2026-12-17].
 
+[14] SCHNEIDER ELECTRIC. *Proudové chrániče*. Online. 2021-06-16. Dostupné z: [se.com](https://www.se.com/cz/cs/about-us/newsroom/news/press-releases/proudov%C3%A9-chr%C3%A1ni%C4%8De-634975ff7bb43f4a620b1a47). [cit. 2026-12-17].
+
+[15] ZÁPADOČESKÁ UNIVERZITA V PLZNI, FAKULTA ELEKTROTECHNICKÁ. *Sítě nn v rozvodech nn*. Online. Studijní podklady. Dostupné z: [pir.fel.zcu.cz](https://pir.fel.zcu.cz/PIR%20podklady%20pro%20kombinovan%e9%20studium/site01.doc). [cit. 2026-12-17].
+
 ### Doporučená literatura
 
 - ČSN 33 2000-4-41 ed. 3: Ochrana před úrazem elektrickým proudem.
 - ČSN 33 2000-4-43 ed. 2: Ochrana před nadproudy.
 - ČSN 33 2000-5-52 ed. 2: Výběr a stavba elektrických zařízení – Elektrická vedení.
-- ČSN 33 2000-7-701 ed. 2: Prostory s vanou nebo sprchou.
+- ČSN 33 2000-7-701: Prostory s vanou nebo sprchou (od června 2025 platí ed. 3, souběžně ed. 2).
+- ČSN 33 2000-7-702: Plavecké bazény a fontány.
