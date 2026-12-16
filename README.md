@@ -243,9 +243,13 @@ Kontroluje se jištění proti přetížení (I<sub>b</sub> ≤ I<sub>n</sub> �
 
 Příklad pro troubu:
 
-$$I_b = \frac{P}{U_0} = \frac{3500}{230} = 15{,}22\ \mathrm{A}$$
+```math
+I_b = \frac{P}{U_0} = \frac{3500}{230} = 15{,}22\ \mathrm{A}
+```
 
-$$\Delta U = \frac{2 \cdot \rho \cdot L \cdot I_b}{S} = \frac{2 \cdot 0{,}0225 \cdot 12 \cdot 15{,}22}{2{,}5} = 3{,}29\ \mathrm{V} \approx 1{,}43\ \%$$
+```math
+\Delta U = \frac{2 \cdot \rho \cdot L \cdot I_b}{S} = \frac{2 \cdot 0{,}0225 \cdot 12 \cdot 15{,}22}{2{,}5} = 3{,}29\ \mathrm{V} \approx 1{,}43\ \%
+```
 
 Délky vedení a impedance sítě před rozvaděčem (0,5 Ω) jsou předpoklad. Skutečnou impedanci by ověřilo měření při výchozí revizi.
 
