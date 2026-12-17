@@ -3,7 +3,7 @@
 Ročníkový projekt, školní rok 2026/2027, 1. pololetí
 
 **Autor:** Daniel Poláček ([polignads](https://github.com/polignads))  
-**Členové týmu:** projekt zpracovávám sám, s návrhem i dokumentací mi pomáhá AI asistent Claude, hlavně kvůli rychlosti a usnadnění práce ([kde přesně](#12-poděkování-a-použité-nástroje))  
+**Členové týmu:** projekt zpracovávám sám, s návrhem i dokumentací mi pomáhá AI asistent Claude, hlavně kvůli rychlosti a usnadnění práce ([kde přesně](#12-moje-práce-poděkování-a-použité-nástroje))  
 **Zadání předmětu:** [ZADANI.md](ZADANI.md)
 
 > [!WARNING]
@@ -22,7 +22,7 @@ Ročníkový projekt, školní rok 2026/2027, 1. pololetí
 9. [Zdůvodnění vybraných řešení](#9-zdůvodnění-vybraných-řešení)
 10. [Chyby a změny během návrhu](#10-chyby-a-změny-během-návrhu)
 11. [Další postup](#11-další-postup)
-12. [Poděkování a použité nástroje](#12-poděkování-a-použité-nástroje)
+12. [Moje práce, poděkování a použité nástroje](#12-moje-práce-poděkování-a-použité-nástroje)
 13. [Citace](#13-citace)
 
 ## 1. Cíl projektu
@@ -352,9 +352,22 @@ Při převodu je potřeba ještě dořešit:
 - **Podružné rozvaděče RD1, RP1 a RB1:** navrhnout jejich zapojení včetně chráničů 30 mA a určit skutečné délky přívodů. U dílny jistič C16 v hlavním rozvaděči nebude selektivní s jističi 16 A v RD1, takže je potřeba rozhodnout, jestli přívod nezesílit.
 - Konkrétní typ zdroje KNX.
 
-## 12. Poděkování a použité nástroje
+## 12. Moje práce, poděkování a použité nástroje
 
-S projektem mi pomáhá **Claude (Anthropic)**, AI asistent. Používám ho hlavně kvůli rychlosti a usnadnění práce. Konkrétně pomáhá s tímhle:
+### Co jsem dělal já
+
+- **Nápady a zapojení.** Vymyslel jsem, co v domě bude a jak to má být zapojené. Vycházel jsem z vlastních znalostí a z praxe.
+- **Celé rozšíření nad rámec zadání.** Moje jsou pergola, bazén, dílna, klimatizace, rekuperace, žaluzie na KNX i odlehčovací relé.
+- **Zadávání práce.** Určoval jsem postup a Claudovi jsem dával konkrétní úkoly, co má zpracovat, dohledat nebo předělat.
+- **Kontrola.** Průběžně jsem procházel výpočty, zapojení, zvolené přístroje, kabely i dokumentaci.
+- **Hledání a opravování chyb.** Přicházel jsem na chyby a Clauda opravoval. Například chránič pro dílnu byl původně v hlavním rozvaděči. Rozhodl jsem, že tam bude jen samostatný jistič a chránič až v rozvaděči dílny, stejně jako u bazénu. Další změny jsou v kapitole [Chyby a změny během návrhu](#10-chyby-a-změny-během-návrhu).
+- **Konečná rozhodnutí.** Co v návrhu zůstane a co se změní, rozhoduju já.
+
+**V další části budu pracovat už úplně sám.** Ve Schrack Designu nakreslím schémata, rozmístím přístroje, vyberu skříň a zkontroluju oteplení.
+
+### S čím mi pomáhal Claude
+
+S projektem mi pomáhá **Claude (Anthropic)**, AI asistent. Používám ho hlavně kvůli rychlosti a usnadnění práce, aby za mě udělal zdlouhavé části, jako je vypisování názvů, parametrů a tabulek. Podle mých zadání pomáhal s tímhle:
 
 - rozdělení domu na okruhy a návrh jističů, chráničů a kabelů,
 - vyhledání návodů a technických dat výrobců,
@@ -364,9 +377,7 @@ S projektem mi pomáhá **Claude (Anthropic)**, AI asistent. Používám ho hlav
 - nakreslení přehledového schématu a grafu,
 - sepsání této dokumentace.
 
-Konečná rozhodnutí o návrhu jsou na mně.
-
-Další nástroje:
+### Další nástroje
 
 - **Schrack Design** (Schrack Technik): program pro další část návrhu.
 - **GitHub**: verzování dokumentace.
